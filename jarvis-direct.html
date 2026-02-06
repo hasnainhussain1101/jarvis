@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>JARVIS Direct Open</title>
+    <style>
+        body { font-family: Arial; padding: 20px; background: #0a0a0a; color: white; }
+        .container { max-width: 800px; margin: auto; }
+        .cmd-btn { 
+            padding: 15px; margin: 10px; 
+            background: #0066cc; color: white;
+            border: none; border-radius: 5px;
+            cursor: pointer; font-size: 16px;
+            display: block; width: 200px;
+        }
+        .cmd-btn:hover { background: #0088ff; }
+        .result { margin: 20px 0; padding: 10px; background: #1a1a1a; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>JARVIS Direct Windows App Opener</h1>
+        <p>Click buttons to open Windows applications:</p>
+        
+        <button class="cmd-btn" onclick="openApp('notepad')">📝 Open Notepad</button>
+        <button class="cmd-btn" onclick="openApp('calculator')">🧮 Open Calculator</button>
+        <button class="cmd-btn" onclick="openApp('paint')">🎨 Open Paint</button>
+        <button class="cmd-btn" onclick="openApp('cmd')">💻 Open CMD</button>
+        <button class="cmd-btn" onclick="openApp('explorer')">📁 Open Explorer</button>
+        
+        <div class="result" id="result"></div>
+        
+        <h3>Voice Command:</h3>
+        <button class="cmd-btn" onclick="startVoice()">🎤 Start Voice</button>
+        <input type="text" id="voiceInput" placeholder="Or type command..." style="padding: 10px; width: 300px;">
+        <button onclick="processCommand()">Send</button>
+    </div>
+
+    <script>
+        const apps = {
+            'notepad': 'notepad.exe',
+            'calculator': 'calc.exe', 
+            'paint': 'mspaint.exe',
+            'cmd': 'cmd.exe',
+            'explorer': 'explorer.exe'
+        };
+
+        function showResult(message) {
+            document.getElementById('result').innerHTML = message;
+        }
+
+        function openApp(appName) {
+            const exePath = apps[appName];
+            if (!exePath) {
+                showResult(`❌ App "${appName}" not found`);
+                return;
+            }
+
+            // Method 1: Internet Explorer ActiveX
+            if (window.ActiveXObject) {
+                try {
+                    const shell = new ActiveXObject("WScript.Shell");
+                    shell.Run(exePath);
+                    showResult(`✅ Opening ${appName}...`);
+                } catch (e) {
+                    showResult(`❌ ActiveX Error: ${e.message}`);
+                }
+            }
+            // Method 2: Chrome/Firefox - Try to run directly
+            else {
+                try {
+                    // Create a hidden iframe with Windows protocol
+                    const iframe = document.createElement('iframe');
+                    iframe.style.display = 'none';
+                    iframe.src = `file:///${exePath}`;
+                    document.body.appendChild(iframe);
+                    
+                    setTimeout(() => {
+                        document.body.removeChild(iframe);
+                    }, 1000);
+                    
+                    showResult(`🔧 Trying to open ${appName}...`);
+                } catch (e) {
+                    // Method 3: Create and suggest batch file
+                    createBatchFile(appName, exePath);
+                }
+            }
+        }
+
+        function createBatchFile(appName, exePath) {
+            const content = `@echo off\nstart ${exePath}\necho ${appName} opened by JARVIS\npause`;
+            const blob = new Blob([content], { type: 'application/bat' });
+            const url = URL.createObjectURL(blob);
+            
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `open_${appName}.bat`;
+            a.click();
+            
+            showResult(`📥 Downloaded batch file. Double-click to open ${appName}.`);
+            
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+        }
+
+        // Voice commands
+        function startVoice() {
+            if (!('webkitSpeechRecognition' in window)) {
+                showResult('❌ Voice not supported');
+                return;
+            }
+            
+            const recognition = new webkitSpeechRecognition();
+            recognition.lang = 'en-US';
+            
+            recognition.onresult = (event) => {
+                const command = event.results[0][0].transcript.toLowerCase();
+                document.getElementById('voiceInput').value = command;
+                processVoiceCommand(command);
+            };
+            
+            recognition.start();
+            showResult('🎤 Listening... Say "open notepad" etc.');
+        }
+
+        function processVoiceCommand(command) {
+            if (command.includes('notepad')) openApp('notepad');
+            else if (command.includes('calculator')) openApp('calculator');
+            else if (command.includes('paint')) openApp('paint');
+            else if (command.includes('cmd')) openApp('cmd');
+            else showResult(`Command: ${command}`);
+        }
+
+        function processCommand() {
+            const cmd = document.getElementById('voiceInput').value.toLowerCase();
+            processVoiceCommand(cmd);
+        }
+
+        // Check browser
+        if (window.ActiveXObject) {
+            showResult('✅ Internet Explorer detected - Direct opening possible');
+        } else {
+            showResult('⚠️ Use Internet Explorer for direct app opening');
+        }
+    </script>
+</body>
+</html>

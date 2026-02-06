@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>J.A.R.V.I.S. - Just A Rather Very Intelligent System</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <header class="header">
+            <div class="logo">
+                <div class="jarvis-title">
+                    <span class="jarvis-text">J.A.R.V.I.S.</span>
+                    <span class="subtitle">Just A Rather Very Intelligent System</span>
+                </div>
+                <div class="stark-industries">
+                    <i class="fas fa-industry"></i>
+                    <span>STARK INDUSTRIES</span>
+                </div>
+            </div>
+            <div class="system-status">
+                <div class="status-indicator">
+                    <div class="pulse"></div>
+                    <span class="status-text">ONLINE</span>
+                </div>
+                <div class="power-control">
+                    <button id="powerBtn" class="power-btn">
+                        <i class="fas fa-power-off"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Interface -->
+        <main class="main-content">
+            <!-- Left Panel - Visual Display -->
+            <div class="visual-display">
+                <div class="hud-container">
+                    <div class="hud">
+                        <div class="hud-line"></div>
+                        <div class="hud-line"></div>
+                        <div class="hud-line"></div>
+                        <div class="hud-center">
+                            <div class="scanning-animation">
+                                <div class="scan-line"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="visual-data">
+                        <div class="data-panel">
+                            <h3><i class="fas fa-microchip"></i> SYSTEM STATUS</h3>
+                            <div class="data-item">
+                                <span class="data-label">AI Core:</span>
+                                <span class="data-value active">Operational</span>
+                            </div>
+                            <div class="data-item">
+                                <span class="data-label">Voice Synthesis:</span>
+                                <span class="data-value active">Online</span>
+                            </div>
+                            <div class="data-item">
+                                <span class="data-label">Processing:</span>
+                                <span class="data-value active">Optimal</span>
+                            </div>
+                        </div>
+                        <div class="data-panel">
+                            <h3><i class="fas fa-shield-alt"></i> SECURITY</h3>
+                            <div class="data-item">
+                                <span class="data-label">Firewall:</span>
+                                <span class="data-value secure">Active</span>
+                            </div>
+                            <div class="data-item">
+                                <span class="data-label">Encryption:</span>
+                                <span class="data-value secure">AES-256</span>
+                            </div>
+                            <div class="data-item">
+                                <span class="data-label">Threat Level:</span>
+                                <span class="data-value low">Low</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Panel - Interface -->
+            <div class="interface-panel">
+                <!-- Conversation Display -->
+                <div class="conversation-display" id="conversation">
+                    <div class="message jarvis-message">
+                        <div class="message-header">
+                            <span class="sender">J.A.R.V.I.S.</span>
+                            <span class="time" id="currentTime">System Initialized</span>
+                        </div>
+                        <div class="message-content">
+                            Good evening, sir. I am J.A.R.V.I.S., your personal AI assistant. Say "Jarvis" followed by your command to activate voice mode.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Controls -->
+                <div class="controls">
+                    <div class="voice-controls">
+                        <button id="voiceBtn" class="control-btn voice-btn">
+                            <i class="fas fa-microphone"></i>
+                            <span>Voice Command</span>
+                        </button>
+                        <button id="muteBtn" class="control-btn mute-btn">
+                            <i class="fas fa-volume-up"></i>
+                            <span>Mute</span>
+                        </button>
+                        <button id="clearBtn" class="control-btn clear-btn">
+                            <i class="fas fa-eraser"></i>
+                            <span>Clear</span>
+                        </button>
+                        <button id="stopVoiceBtn" class="control-btn stop-btn">
+                            <i class="fas fa-stop-circle"></i>
+                            <span>Stop Voice</span>
+                        </button>
+                    </div>
+                    
+                    <div class="input-area">
+                        <input type="text" id="commandInput" placeholder="Type your command or say 'Jarvis' followed by your command...">
+                        <button id="sendBtn" class="send-btn">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="quick-commands">
+    <!-- <h4>Quick Commands:</h4>
+    <div class="command-buttons">
+        <button class="quick-cmd" data-command="hello">Say Hello</button>
+        <button class="quick-cmd" data-command="time">What Time?</button>
+        <button class="quick-cmd" data-command="date">What Date?</button>
+        <button class="quick-cmd" data-command="system status">System Status</button>
+        <button class="quick-cmd" data-command="open notepad">Open Notepad</button>
+        <button class="quick-cmd" data-command="open calculator">Open Calculator</button>
+        <button class="quick-cmd" data-command="open paint">Open Paint</button>
+        <button class="quick-cmd" data-command="open cmd">Open CMD</button>
+    </div> -->
+</div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-info">
+                <div class="info-item">
+                    <i class="fas fa-cpu"></i>
+                    <span>Neural Network: Active</span>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-database"></i>
+                    <span>Database: Connected</span>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-satellite"></i>
+                    <span>Satellite Link: Secure</span>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-microphone"></i>
+                    <span>Wake Word: "Jarvis"</span>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; Stark Industries. All systems operational. Version 8.0.1
+            </div>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="main-fixed.js"></script>
+</body>
+</html>

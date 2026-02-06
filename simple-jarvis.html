@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>JARVIS Batch Control</title>
+    <style>
+        body { font-family: Arial; background: #222; color: white; padding: 20px; }
+        .container { max-width: 600px; margin: auto; }
+        .cmd-btn { 
+            padding: 10px; margin: 5px; 
+            background: #0066cc; color: white;
+            border: none; border-radius: 5px;
+            cursor: pointer;
+        }
+        .cmd-btn:hover { background: #0088ff; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>JARVIS Batch Control</h1>
+        <p>Click buttons to create and run Windows commands:</p>
+        
+        <button class="cmd-btn" onclick="createBatch('notepad.bat', 'start notepad.exe')">
+            Open Notepad
+        </button>
+        
+        <button class="cmd-btn" onclick="createBatch('calculator.bat', 'start calc.exe')">
+            Open Calculator
+        </button>
+        
+        <button class="cmd-btn" onclick="createBatch('paint.bat', 'start mspaint.exe')">
+            Open Paint
+        </button>
+        
+        <button class="cmd-btn" onclick="createBatch('cmd.bat', 'start cmd.exe')">
+            Open CMD
+        </button>
+        
+        <button class="cmd-btn" onclick="createBatch('explorer.bat', 'start explorer.exe')">
+            Open Explorer
+        </button>
+    </div>
+
+    <script>
+        function createBatch(filename, content) {
+            // Create batch file content
+            const batchContent = `@echo off\n${content}\necho Application opened successfully\npause`;
+            
+            // Create blob and download
+            const blob = new Blob([batchContent], { type: 'application/bat' });
+            const url = URL.createObjectURL(blob);
+            
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            
+            alert(`Downloaded ${filename}. Double-click to run.`);
+        }
+        
+        // Auto-run for Internet Explorer
+        if (window.ActiveXObject) {
+            document.write('<h3>Internet Explorer Detected - Direct Execution Enabled</h3>');
+            
+            function runDirect(command) {
+                try {
+                    const shell = new ActiveXObject("WScript.Shell");
+                    shell.Run(command);
+                    alert('Application opening...');
+                } catch (e) {
+                    alert('Error: ' + e.message);
+                }
+            }
+            
+            // Add direct execution buttons for IE
+            document.write(`
+                <h4>Direct Execution (IE Only):</h4>
+                <button onclick="runDirect('notepad.exe')">Open Notepad</button>
+                <button onclick="runDirect('calc.exe')">Open Calculator</button>
+                <button onclick="runDirect('mspaint.exe')">Open Paint</button>
+            `);
+        }
+    </script>
+</body>
+</html>
